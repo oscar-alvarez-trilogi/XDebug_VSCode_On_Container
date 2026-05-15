@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile TypeScript
+        run: npm run compile
+
+      - name: Package extension
+        run: npx vsce package --allow-missing-repository
+
+      - name: Get vsix filename
+        id: vsix
+        run: echo "file=$(ls *.vsix)" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Release ${{ github.ref_name }}"
+          body: |
+            ## XDebug DevContainer Setup ${{ github.ref_name }}
+
+            ### Install
+            Download the `.vsix` file below and install it in VS Code:
+            - Via UI: **Extensions → ⋯ → Install from VSIX…**
+            - Via terminal: `code --install-extension ${{ steps.vsix.outputs.file }}`
+
+            ### Changes
+            See [README](https://github.com/${{ github.repository }}/blob/main/README.md) for full usage instructions.
+          files: ${{ steps.vsix.outputs.file }}
+          generate_release_notes: true

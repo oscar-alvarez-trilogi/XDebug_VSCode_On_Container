@@ -1,0 +1,46 @@
+{
+  "publisher": "oscar-alvarez",
+  "name": "xdebug-devcontainer",
+  "displayName": "XDebug DevContainer Setup",
+  "description": "Adds (and removes) XDebug configuration in your .devcontainer setup",
+  "version": "1.0.0",
+  "author": {
+    "name": "Òscar Álvarez"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "xdebug-devcontainer.setup",
+        "title": "XDebug: Add XDebug to DevContainer"
+      },
+      {
+        "command": "xdebug-devcontainer.revert",
+        "title": "XDebug: Revert XDebug DevContainer Changes"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.2.1"
+  }
+}
