@@ -155,9 +155,9 @@ async function cmdSetup() {
 
   if (!alreadyHasMount) {
     if (existingMounts.length > 0) {
-      updatedContent = appendToArray(updatedContent, "mounts", `"${XDEBUG_MOUNT}"`);
+      updatedContent = appendToArray(updatedContent, "mounts", "\"" + XDEBUG_MOUNT + "\"");
     } else {
-      updatedContent = insertBeforeLastBrace(updatedContent, `"mounts": [\n\t\t"${XDEBUG_MOUNT}"\n\t]`);
+      updatedContent = insertBeforeLastBrace(updatedContent, "\"mounts\": [\n\t\t\"" + XDEBUG_MOUNT + "\"\n\t]");
     }
     changes.push("mounts (xdebug.ini bind)");
   }
